@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kivy-webpacker"
+description = "Build a static web page (e.g. for GitHub Pages) running a Kivy app"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Thorsten Beier" }]
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = ["py-rattler"]
+keywords = ["kivy", "wasm", "emscripten", "pyjs", "github-pages"]
+
+[project.urls]
+Repository = "https://github.com/DerThorsten/kivy-webpacker"
+
+[project.scripts]
+kivy-webpacker = "kivy_webpacker.pack:main"
+
+[tool.hatch.version]
+path = "kivy_webpacker/__init__.py"

@@ -1,0 +1,7 @@
+.pixi/
+pixi.lock
+site/
+screenshot.png
+__pycache__/
+*.egg-info/
+dist/

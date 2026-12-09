@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__TITLE__</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    @font-face { font-family: Roboto; src: url(roboto.ttf); }
+    body { background: #000; color: #fff; font: 15px Roboto, sans-serif; overflow: hidden; }
+    /* the stage: the canvas (the Kivy window is as large as the stage), over
+       it the loading bar and errors */
+    #stage { position: absolute; inset: 0; }
+    canvas { display: block; outline: none; touch-action: none; }
+    /* drawn like Kivy's default widgets, as if the app showed it: Labels
+       (Roboto, 15px, white on black) and a ProgressBar (a thin grey track,
+       a thicker bar in Kivy's blue) */
+    #loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+               justify-content: center; gap: 8px; background: #000; }
+    #loading img { width: 128px; height: 128px; margin-bottom: 16px; animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: 0.6; } }
+    #loading .bar { position: relative; width: min(400px, 80%); height: 24px; }
+    #loading .bar::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 2px;
+                            background: #4d4d4d; }
+    #loading-bar { position: absolute; left: 0; top: 10px; width: 0; height: 4px; background: #33b5e5; }
+    #loading-step { color: #999; }
+    #status { position: absolute; left: 0; right: 0; bottom: 0; max-height: 60%; overflow: auto; padding: 8px 10px;
+              color: #f66; background: rgba(0, 0, 0, 0.85); white-space: pre-wrap; font-family: monospace; }
+    #status:empty, [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+    <div id="loading">
+      <img src="logo.png" alt="">
+      <div>__TITLE__</div>
+      <div class="bar"><div id="loading-bar"></div></div>
+      <div id="loading-step">loading…</div>
+    </div>
+    <div id="status"></div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
