@@ -14,7 +14,7 @@ A complete example, with a workflow for GitHub Pages:
 
 ## Install
 
-    pip install git+https://github.com/DerThorsten/kivy-webpacker
+    pip install kivy-webpacker
 
 Kivy itself is not needed to build a page.
 

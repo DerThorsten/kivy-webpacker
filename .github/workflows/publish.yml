@@ -1,0 +1,20 @@
+name: publish
+# a published GitHub release uploads the package to PyPI (trusted publishing,
+# no token); the version is __version__ in kivy_webpacker/__init__.py
+on:
+  release:
+    types: [published]
+
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install build
+      - run: python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1

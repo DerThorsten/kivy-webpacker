@@ -22,3 +22,6 @@ kivy-webpacker = "kivy_webpacker.pack:main"
 
 [tool.hatch.version]
 path = "kivy_webpacker/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["kivy_webpacker", "examples", "tests"]
