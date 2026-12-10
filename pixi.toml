@@ -27,7 +27,7 @@ PLAYWRIGHT_BROWSERS_PATH = "$PIXI_PROJECT_ROOT/.pixi/ms-playwright"
 
 [feature.test.tasks.test]
 description = "Load site/ in headless chromium, fail on errors"
-cmd = "playwright install chromium && python tests/test_page.py site --screenshot screenshot.png"
+cmd = "playwright install chromium && python tests/test_page.py site --hello --screenshot screenshot.png"
 
 [environments]
 test = ["test"]

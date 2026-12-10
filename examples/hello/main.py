@@ -4,7 +4,7 @@ Hello world for the browser
 
 The same code runs on the desktop (python main.py) and in the browser:
 
-    python -m kivy.tools.web.deploy examples/web/hello --out site
+    kivy-webpacker examples/hello --out site
 '''
 from kivy.app import App
 from kivy.lang import Builder
@@ -27,13 +27,17 @@ BoxLayout:
         multiline: False
         size_hint_y: None
         height: '40dp'
-        on_text: label.text = self.text or 'Hello from Kivy'
+        on_text:
+            label.text = self.text or 'Hello from Kivy'
+            print('text:', self.text)
     Button:
         text: 'Clicked %d times' % self.clicks
         clicks: 0
         size_hint_y: None
         height: '48dp'
-        on_release: self.clicks += 1
+        on_release:
+            self.clicks += 1
+            print('clicks:', self.clicks)
 '''
 
 

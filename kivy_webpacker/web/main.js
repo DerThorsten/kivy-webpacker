@@ -12,7 +12,9 @@ const $ = (id) => document.getElementById(id);
 // _kivy_resize: the Kivy window as large as the stage.
 const SETUP = `
 import ast, asyncio, os, runpy, sys, traceback
-os.environ.update(KIVY_NO_ARGS="1", KIVY_NO_FILELOG="1")
+os.environ.update(KIVY_NO_ARGS="1", KIVY_NO_FILELOG="1",
+                  # the canvas stays in the page, the page keeps its favicon
+                  KCFG_GRAPHICS_FILL_DOCUMENT="0", KCFG_GRAPHICS_PAGE_ICON="0")
 import pyjs
 sys.path.insert(0, "/app")
 os.chdir("/app")

@@ -35,12 +35,15 @@ def main():
     parser.add_argument("page", type=Path, help="the page directory")
     parser.add_argument("--screenshot", type=Path)
     parser.add_argument("--timeout", type=float, default=120.0)
+    parser.add_argument("--hello", action="store_true",
+                        help="the page is examples/hello: check the input")
     args = parser.parse_args()
 
-    problems, ready = [], []
+    problems, ready, lines = [], [], []
 
     def on_console(message):
         print(f"   [{message.type}] {message.text}")
+        lines.append(message.text)
         # (kivy logs to stderr: console errors are only a problem when they
         # are kivy's errors, or not kivy's at all)
         if message.type == "error" and (
@@ -63,21 +66,35 @@ def main():
         while not ready and not problems and (
                 time.perf_counter() - start < args.timeout):
             page.wait_for_timeout(200)
+        def wait_for(condition, seconds=10.0):
+            '''until condition() holds (the app runs in its own time)'''
+            end = time.perf_counter() + seconds
+            while not condition() and time.perf_counter() < end:
+                page.wait_for_timeout(100)
+            return condition()
+
         if ready:
-            # input reaches kivy (examples/web/hello: a text input above a
-            # button, at the bottom), the window follows the page's size
+            # input reaches kivy (examples/hello: a text input above a
+            # button, at the bottom; it prints what it gets), the window
+            # follows the page's size
             box = page.locator("#canvas").bounding_box()
             x, bottom = box["x"] + box["width"] / 2, box["y"] + box["height"]
             page.mouse.click(x, bottom - 100)
-            page.wait_for_timeout(500)
+            page.wait_for_timeout(500)  # the text input takes the focus
             page.keyboard.type("abc")
+            if args.hello and not wait_for(lambda: "text: abc" in lines):
+                problems.append("input lost: no 'text: abc'")
             page.mouse.click(x, bottom - 45)
+            if args.hello:
+                if not wait_for(lambda: "clicks: 1" in lines):
+                    problems.append("input lost: no 'clicks: 1'")
+            else:
+                page.wait_for_timeout(500)
             page.set_viewport_size({"width": 1000, "height": 700})
-            page.wait_for_timeout(1000)
-            size = page.evaluate(
-                "[canvas.clientWidth, canvas.clientHeight]")
-            if size != [1000, 700]:
-                problems.append(f"canvas is {size}, not the page's 1000x700")
+            canvas_size = "[canvas.clientWidth, canvas.clientHeight]"
+            if not wait_for(lambda: page.evaluate(canvas_size) == [1000, 700]):
+                problems.append(f"canvas is {page.evaluate(canvas_size)}, "
+                                "not the page's 1000x700")
         elif not problems:
             problems.append(
                 f"not running after {args.timeout:.0f} s, status: "
