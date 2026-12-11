@@ -16,7 +16,8 @@ A complete example, with a workflow for GitHub Pages:
 
     pip install kivy-webpacker
 
-Kivy itself is not needed to build a page.
+Needs Python 3.14 (it writes zstd archives). Kivy itself is not needed to
+build a page.
 
 ## Options
 
@@ -28,19 +29,24 @@ Kivy itself is not needed to build a page.
 | `--packages` | more packages as conda specs: `--packages numpy "scipy >=1.15"` |
 | `--arch`     | `wasm32` (default) or `wasm64`                                 |
 | `--kivy`     | a local Kivy: a conda channel dir (a rattler-build output dir) |
-| `--pyjs`     | the npm package dir of a local pyjs build                      |
+| `--pyjs`     | the npm package dir of a local pyjs build (default: emscripten-forge's) |
 | `--cache`    | the download cache (default `~/.cache/kivy-webpacker`)         |
 
 ## How it works
 
-- Python in the browser is [pyjs](https://github.com/emscripten-forge/pyjs)
-  (CPython compiled to WebAssembly), from npm, copied into the page. Its
-  runtime contains SDL3 and WebGL2.
-- Kivy and all other packages are conda packages of
+- Everything is a conda package of
   [emscripten-forge](https://emscripten-forge.org) (pure python ones also
-  from conda-forge). Which ones is solved when the page is built, like for
-  any conda environment (with [py-rattler](https://github.com/conda/rattler)),
+  from conda-forge): Python in the browser is
+  [pyjs](https://github.com/emscripten-forge/pyjs) (CPython compiled to
+  WebAssembly, its runtime contains SDL3 and WebGL2), then Kivy and the
+  other packages. Which ones is solved when the page is built, like for any
+  conda environment (with [py-rattler](https://github.com/conda/rattler)),
   and pinned in the page: no solver in the browser.
+- The pyjs runtime and its JavaScript are copied into the page. Python,
+  pyjs and Kivy are repacked into the page as zstd archives, without what a
+  page does not need (tests, headers, Cython sources, ...): Python 1.8 MB
+  instead of 8 MB. The other packages are loaded from the channel as they
+  are.
 - The page (`kivy_webpacker/web`) loads all that, unpacks the app at `/app`
   and runs its main file.
 

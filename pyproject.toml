@@ -9,7 +9,8 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Thorsten Beier" }]
-requires-python = ">=3.10"
+# (3.14: tarfile writes zstd)
+requires-python = ">=3.14"
 dynamic = ["version"]
 dependencies = ["py-rattler"]
 keywords = ["kivy", "wasm", "emscripten", "pyjs", "github-pages"]
