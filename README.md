@@ -1,5 +1,10 @@
 # kivy-webpacker
 
+> **Deprecated:** kivy-webpacker is no longer developed. Use
+> [pyjs-pack](https://github.com/DerThorsten/pyjs-pack) instead, with
+> `dependencies = ["kivy"]` and `pre-main = "kivy"` in `[tool.pyjs-pack]` of
+> your `pyproject.toml`.
+
 Build a static web page running a [Kivy](https://kivy.org) app: for GitHub
 Pages or any other static hosting.
 
